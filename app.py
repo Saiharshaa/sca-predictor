@@ -203,7 +203,7 @@ display_ground_stats["Bat first %"] = display_ground_stats["Bat first %"].map(la
 display_ground_stats["Chase %"] = display_ground_stats["Chase %"].map(lambda v: f"{v:.0f}%")
 
 st.dataframe(
-    display_ground_stats.style.applymap(colour_rec, subset=["Recommendation"]),
+    display_ground_stats.style.map(colour_rec, subset=["Recommendation"]),
     use_container_width=True,
     hide_index=True,
 )
