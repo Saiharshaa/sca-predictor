@@ -1,6 +1,10 @@
 import streamlit as st
 import pandas as pd
+import plotly.express as px
 import re
+
+CHASE_COLOR = "#2ecc71"
+BAT_FIRST_COLOR = "#e74c3c"
 
 st.set_page_config(page_title="SCA Match Predictor", page_icon="🏏", layout="wide")
 
@@ -193,10 +197,10 @@ ground_stats = (
 
 def colour_rec(val):
     if val == "Field first":
-        return "background-color:#d4edda;color:#155724"
+        return f"background-color:{CHASE_COLOR}33;color:{CHASE_COLOR}"
     if val == "Bat first":
-        return "background-color:#f8d7da;color:#721c24"
-    return "background-color:#fff3cd;color:#856404"
+        return f"background-color:{BAT_FIRST_COLOR}33;color:{BAT_FIRST_COLOR}"
+    return "background-color:#fff3cd33;color:#ffd866"
 
 display_ground_stats = ground_stats.copy()
 display_ground_stats["Bat first %"] = display_ground_stats["Bat first %"].map(lambda v: f"{v:.0f}%")
@@ -209,8 +213,20 @@ st.dataframe(
 )
 
 st.markdown("**Chase % vs bat-first % by ground**")
-chart_data = ground_stats.set_index("Ground")[["Bat first %", "Chase %"]]
-st.bar_chart(chart_data)
+chart_data = ground_stats.melt(
+    id_vars="Ground", value_vars=["Bat first %", "Chase %"],
+    var_name="Outcome", value_name="Win %",
+)
+fig = px.bar(
+    chart_data, x="Ground", y="Win %", color="Outcome", barmode="group",
+    color_discrete_map={"Bat first %": BAT_FIRST_COLOR, "Chase %": CHASE_COLOR},
+    template="plotly_dark",
+)
+fig.update_layout(
+    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+    legend_title_text="", margin=dict(t=10, b=0),
+)
+st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
 
