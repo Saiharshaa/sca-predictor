@@ -1,0 +1,89 @@
+{
+  "matches": 77,
+  "scales": {
+    "strength": 1.0,
+    "ground": 1.0,
+    "order": 0.0
+  },
+  "leave_one_out": {
+    "Coin flip": {
+      "brier": 0.25,
+      "log_loss": 0.6931471805599454,
+      "accuracy": NaN,
+      "n": 77
+    },
+    "League-wide rate": {
+      "brier": 0.24930747922437668,
+      "log_loss": 0.6920823783402736,
+      "accuracy": 0.5844155844155844,
+      "n": 77
+    },
+    "Old app: raw ground win rate": {
+      "brier": 0.25298446279975906,
+      "log_loss": 0.7406320240131589,
+      "accuracy": 0.6623376623376623,
+      "n": 77
+    },
+    "Team strength only": {
+      "brier": 0.19977592345754222,
+      "log_loss": 0.5826892156479293,
+      "accuracy": 0.6493506493506493,
+      "n": 77
+    },
+    "Strength + ground": {
+      "brier": 0.19280212853402043,
+      "log_loss": 0.5732623844301592,
+      "accuracy": 0.6883116883116883,
+      "n": 77
+    },
+    "Full model": {
+      "brier": 0.19280212853402043,
+      "log_loss": 0.5732623844301592,
+      "accuracy": 0.6883116883116883,
+      "n": 77
+    }
+  },
+  "forward_2025": {
+    "Coin flip": {
+      "brier": 0.25,
+      "log_loss": 0.6931471805599448,
+      "accuracy": NaN,
+      "n": 31
+    },
+    "League-wide rate": {
+      "brier": 0.242385060213707,
+      "log_loss": 0.677890691924506,
+      "accuracy": 0.6129032258064516,
+      "n": 31
+    },
+    "Old app: raw ground win rate": {
+      "brier": 0.2782398006940892,
+      "log_loss": 0.8053738642008724,
+      "accuracy": 0.5714285714285714,
+      "n": 31
+    },
+    "Team strength only": {
+      "brier": 0.2069463672417153,
+      "log_loss": 0.5982636916075867,
+      "accuracy": 0.6774193548387096,
+      "n": 31
+    },
+    "Strength + ground": {
+      "brier": 0.20486496563338621,
+      "log_loss": 0.5945589405468183,
+      "accuracy": 0.6774193548387096,
+      "n": 31
+    },
+    "Full model": {
+      "brier": 0.20486496563338621,
+      "log_loss": 0.5945589405468183,
+      "accuracy": 0.6774193548387096,
+      "n": 31
+    }
+  },
+  "forward_2025_scales": {
+    "strength": 1.0,
+    "ground": 0.5,
+    "order": 0.0
+  }
+}
